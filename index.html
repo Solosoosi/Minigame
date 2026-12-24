@@ -11,36 +11,42 @@
 :root{color-scheme:dark;--bg:#111318;--panel:#1A1D24;--line:#2E333F;--ink:#F5F5F0;--mute:#A7ADBA;--acc:#C6F432;--bad:#FF6B5B}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;min-height:100vh;min-height:100dvh}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{margin:0;font-size:32px;line-height:1.05;font-weight:900}
 h1 span{color:var(--acc)}
-.tag{font-size:13px;color:var(--mute)}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px}
+.tag{font-size:17px;color:#C3C8D2}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:52px}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.icon{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);width:44px;padding:0;display:grid;place-items:center}
+.icon{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);width:52px;padding:0;display:grid;place-items:center}
 .hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hud div{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:6px 10px}
-.hud small{display:block;font-size:13px;color:var(--mute)}
-.hud b{font-size:22px;font-weight:900}
-.parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.parts div{border:1.5px dashed var(--line);border-radius:10px;padding:5px 2px;text-align:center;font-size:13px;color:var(--mute);transition:background .2s}
+.hud div{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 12px}
+.hud small{display:block;font-size:16px;color:#C3C8D2}
+.hud b{font-size:28px;font-weight:900;line-height:1.2}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.plabel{font-size:16px;color:#C3C8D2;margin-bottom:-6px}
+.parts div{border:1.5px dashed var(--line);border-radius:10px;padding:4px 2px;text-align:center;font-size:16px;color:#C3C8D2;transition:background .2s}
 .parts div.on{background:var(--acc);border:1.5px solid var(--acc);color:#111318;font-weight:700}
-.stage{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#0B0D11;aspect-ratio:3/4;max-height:68vh;width:100%;margin-inline:auto;touch-action:none}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#0B0D11;flex:1 1 0;min-height:280px;max-height:640px;width:100%;touch-action:none}
 canvas{display:block;width:100%;height:100%}
-.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(11,13,17,.88)}
+.over{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:24px 18px;text-align:center;background:rgba(11,13,17,.97);overflow-y:auto}
 .over[hidden]{display:none}
-.over h2{margin:0;font-size:34px;line-height:1.1;font-weight:900}
-.over p{margin:0;color:#D4D8E0;max-width:34ch}
-.big{background:var(--acc);color:#111318;font-weight:900;font-size:20px;padding:12px 28px}
-.wa{display:inline-flex;align-items:center;gap:10px;background:#F5F5F0;color:#111318;font-weight:700;text-decoration:none;border-radius:14px;padding:12px 20px;min-height:44px}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:14px;color:#D4D8E0}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.dot{width:12px;height:12px;border-radius:50%}
+.over h2{margin:0;font-size:30px;line-height:1.15;font-weight:900}
+.over p{margin:0;color:#E2E5EB;max-width:34ch;font-size:19px}
+.big{background:var(--acc);color:#111318;font-weight:900;font-size:22px;padding:14px 32px;min-height:60px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#111318;font-weight:900;font-size:20px;text-decoration:none;border-radius:16px;padding:14px 22px;min-height:60px}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:start;width:100%;max-width:400px}
+.how li{display:flex;align-items:center;gap:14px;font-size:18px;line-height:1.3;background:#1A1D24;border-radius:14px;padding:8px 12px}
+.how canvas{width:48px;height:48px;flex:none}
+.how b{display:block;font-size:19px}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ctrl button{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-size:20px;font-weight:700;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.ctrl button:active,.ctrl button.on{background:var(--acc);color:#111318;border-color:var(--acc)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:10px 18px}
-footer{font-size:13px;color:var(--mute);text-align:center}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:12px 20px;font-size:18px}
+footer{font-size:16px;color:#C3C8D2;text-align:center}
+@media(max-height:700px){.tag,footer,.plabel{display:none}.stage{min-height:220px}.hud b{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.parts div{transition:none}}
 </style>
 </head>
@@ -49,7 +55,7 @@ footer{font-size:13px;color:var(--mute);text-align:center}
 <header>
 <div>
 <h1>בנו את <span>האתר</span></h1>
-<div class="tag">תפסו חלקים של אתר, תתחמקו מבאגים</div>
+<div class="tag">משחק קצר של 45 שניות</div>
 </div>
 <button class="icon" id="mute" aria-label="השתקה" aria-pressed="false">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -57,26 +63,27 @@ footer{font-size:13px;color:var(--mute);text-align:center}
 </header>
 
 <div class="hud" aria-live="polite">
-<div><small>ניקוד</small><b id="score">0</b></div>
-<div><small>זמן</small><b id="time">45</b></div>
-<div><small>חיים</small><b id="lives">3</b></div>
+<div><small>נקודות</small><b id="score">0</b></div>
+<div><small>שניות</small><b id="time">45</b></div>
+<div><small>לבבות</small><b id="lives">3</b></div>
 </div>
 
+<div class="plabel">חלקי האתר שאספתם:</div>
 <div class="parts" id="parts" aria-label="חלקי האתר שנאספו"></div>
 
 <div class="stage" id="stage">
 <canvas id="cv" tabindex="0" aria-label="לוח המשחק. גררו או השתמשו בחצים כדי להזיז את החלון"></canvas>
 
 <div class="over" id="start">
-<h2>יש לכם 45 שניות<br>לבנות אתר</h2>
-<p>גררו את החלון ימינה ושמאלה ותפסו את כל 6 החלקים.</p>
-<div class="legend">
-<span><i class="dot" style="background:var(--acc)"></i>חלק באתר +10</span>
-<span><i class="dot" style="background:#FFD23F"></i>לקוח חדש +50</span>
-<span><i class="dot" style="background:var(--bad)"></i>באג: מאבדים חיים</span>
-<span><i class="dot" style="background:#7CDBFF"></i>חילזון: האתר נהיה איטי</span>
-</div>
-<button class="big" id="go">יאללה, מתחילים</button>
+<h2>איך משחקים?</h2>
+<ul class="how">
+<li><canvas data-k="win" width="96" height="96" aria-hidden="true"></canvas><span><b>זה החלון שלכם</b>הזיזו אותו עם האצבע, או עם הכפתורים למטה</span></li>
+<li><canvas data-k="part" width="96" height="96" aria-hidden="true"></canvas><span><b>תפסו ריבועים ירוקים</b>כל ריבוע הוא חלק באתר</span></li>
+<li><canvas data-k="star" width="96" height="96" aria-hidden="true"></canvas><span><b>כוכב צהוב: בונוס</b>50 נקודות</span></li>
+<li><canvas data-k="bug" width="96" height="96" aria-hidden="true"></canvas><span><b>היזהרו מהחרק האדום</b>הוא לוקח לב אחד</span></li>
+<li><canvas data-k="snail" width="96" height="96" aria-hidden="true"></canvas><span><b>חילזון כחול</b>מאט את החלון לרגע</span></li>
+</ul>
+<button class="big" id="go">התחילו לשחק</button>
 </div>
 
 <div class="over" id="end" hidden>
@@ -86,14 +93,19 @@ footer{font-size:13px;color:var(--mute);text-align:center}
 <p style="font-weight:700;color:var(--ink)">רוצים אתר אמיתי לעסק שלכם?</p>
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1-1.6-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>
-<span>שלחו לי הודעה: <span id="phone" dir="ltr"></span></span>
+<span>שלחו לי הודעה<br><span id="phone" dir="ltr" style="white-space:nowrap;font-size:24px"></span></span>
 </a>
 <div class="row">
 <button class="big" id="again">עוד פעם</button>
-<button class="ghost" id="share">העתקת הניקוד</button>
+<button class="ghost" id="share">העתקת התוצאה</button>
 </div>
 <p id="copied" class="tag" aria-live="polite"></p>
 </div>
+</div>
+
+<div class="ctrl">
+<button id="right" aria-label="הזזה ימינה"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ימינה</button>
+<button id="left" aria-label="הזזה שמאלה">שמאלה<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
 </div>
 
 <footer>בניית אתרים לעסקים · <span dir="ltr">054-320-4301</span></footer>
@@ -114,7 +126,8 @@ const PARTS = [
 ];
 const GAME_SECONDS = 45;
 const $ = (i) => document.getElementById(i);
-const cv = $('cv'), cx = cv.getContext('2d'), stage = $('stage');
+const cv = $('cv'), stage = $('stage');
+let cx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let W = 0, H = 0, dpr = 1;
 
@@ -156,11 +169,11 @@ const ro = new ResizeObserver(resize);
 ro.observe(stage);
 
 // ---- state ----
-let running = false, items = [], pops = [], player, score, lives, timeLeft, got, spawnT, last, slowUntil, shake, combo, launched, stars;
+let running = false, dir = 0, ready = 0, items = [], pops = [], player, score, lives, timeLeft, got, spawnT, last, slowUntil, shake, combo, launched, stars;
 function reset() {
-  player = { x: W / 2, tx: W / 2, w: Math.max(84, W * 0.24) };
+  player = { x: W / 2, tx: W / 2, w: Math.max(110, W * 0.32) };
   items = []; pops = []; score = 0; lives = 3; timeLeft = GAME_SECONDS; got = new Set();
-  spawnT = 0; slowUntil = 0; shake = 0; combo = 0; launched = false;
+  spawnT = 0; ready = 3; slowUntil = 0; shake = 0; combo = 0; launched = false;
   document.querySelectorAll('#parts div').forEach((d) => d.classList.remove('on'));
   hud();
 }
@@ -170,15 +183,17 @@ function hud() {
   $('score').textContent = score;
   $('time').textContent = Math.ceil(timeLeft);
   $('lives').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
+  $('lives').setAttribute('aria-label', `${Math.max(0, lives)} לבבות`);
 }
 
 function spawn(t) {
   const left = t / GAME_SECONDS; // 0..1 elapsed
   const r = Math.random();
   let kind;
-  if (r < 0.14 + left * 0.14) kind = 'bug';
-  else if (r < 0.22 + left * 0.16) kind = 'snail';
-  else if (r < 0.28 + left * 0.16) kind = 'star';
+  if (t < 6) kind = 'part';
+  else if (r < 0.1 + left * 0.12) kind = 'bug';
+  else if (r < 0.15 + left * 0.13) kind = 'snail';
+  else if (r < 0.22 + left * 0.13) kind = 'star';
   else kind = 'part';
   // prefer parts not yet caught
   let part = null;
@@ -187,12 +202,12 @@ function spawn(t) {
     const pool = missing.length && Math.random() < 0.6 ? missing : PARTS;
     part = pool[Math.floor(Math.random() * pool.length)];
   }
-  const s = Math.max(46, Math.min(64, W * 0.15));
+  const s = Math.max(56, Math.min(76, W * 0.18));
   items.push({
     kind, part, s,
     x: s / 2 + 8 + Math.random() * (W - s - 16),
     y: -s,
-    v: (H * (0.28 + left * 0.42)) * (0.85 + Math.random() * 0.3),
+    v: (H * (0.2 + left * 0.3)) * (0.9 + Math.random() * 0.2),
     rot: (Math.random() - 0.5) * 0.4,
     wob: Math.random() * 6
   });
@@ -254,15 +269,20 @@ function catchItem(it) {
 function loop(now) {
   if (!running) return;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (ready > 0) {
+    const before = Math.ceil(ready);
+    ready -= dt;
+    if (Math.ceil(ready) !== before && ready > 0) beep(440, 0.08);
+    movePlayer(dt, now);
+    drawScene(now);
+    requestAnimationFrame(loop);
+    return;
+  }
   timeLeft -= dt;
   const elapsed = GAME_SECONDS - timeLeft;
   spawnT -= dt;
-  if (spawnT <= 0) { spawn(elapsed); spawnT = Math.max(0.38, 0.95 - elapsed * 0.014); }
-
-  const slow = now < slowUntil;
-  const follow = slow ? 3 : 16;
-  player.x += (player.tx - player.x) * Math.min(1, follow * dt);
-  player.x = Math.max(player.w / 2, Math.min(W - player.w / 2, player.x));
+  if (spawnT <= 0) { spawn(elapsed); spawnT = Math.max(0.6, 1.2 - elapsed * 0.014); }
+  movePlayer(dt, now);
 
   const py = H - 64;
   for (const it of items) {
@@ -279,6 +299,13 @@ function loop(now) {
   drawScene(now);
   if (timeLeft <= 0 || lives <= 0) { timeLeft = Math.max(0, timeLeft); hud(); finish(); return; }
   requestAnimationFrame(loop);
+}
+
+function movePlayer(dt, now) {
+  if (dir) player.tx = Math.max(0, Math.min(W, player.tx + dir * W * 1.1 * dt));
+  const follow = now < slowUntil ? 3 : 16;
+  player.x += (player.tx - player.x) * Math.min(1, follow * dt);
+  player.x = Math.max(player.w / 2, Math.min(W - player.w / 2, player.x));
 }
 
 // ---- drawing ----
@@ -301,9 +328,22 @@ function drawScene(now) {
   for (const p of pops) {
     cx.globalAlpha = 1 - p.t;
     cx.fillStyle = p.c; cx.textAlign = 'center';
-    cx.font = `900 ${p.big ? 28 : 18}px Rubik, sans-serif`;
+    cx.font = `900 ${p.big ? 30 : 22}px Rubik, sans-serif`;
     cx.fillText(p.text, Math.max(70, Math.min(W - 70, p.x)), p.y - 20 - p.t * 40);
     cx.globalAlpha = 1;
+  }
+  if (running && ready > 0) {
+    cx.fillStyle = 'rgba(11,13,17,.6)'; cx.fillRect(0, 0, W, H);
+    cx.textAlign = 'center'; cx.fillStyle = '#C6F432';
+    cx.font = '900 96px Rubik, sans-serif'; cx.fillText(Math.ceil(ready), W / 2, H * 0.42);
+    cx.fillStyle = '#F5F5F0'; cx.font = '700 22px Rubik, sans-serif';
+    cx.fillText('הזיזו את החלון ימינה ושמאלה', W / 2, H * 0.42 + 56);
+    const ay = H - 92;
+    cx.strokeStyle = '#C6F432'; cx.lineWidth = 5; cx.lineCap = 'round'; cx.lineJoin = 'round';
+    [[-1, player.x - player.w / 2 - 14], [1, player.x + player.w / 2 + 14]].forEach(([d, ax]) => {
+      cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(ax + d * 34, ay);
+      cx.moveTo(ax + d * 22, ay - 12); cx.lineTo(ax + d * 34, ay); cx.lineTo(ax + d * 22, ay + 12); cx.stroke();
+    });
   }
   cx.restore();
 }
@@ -328,8 +368,8 @@ function drawPlayer(now) {
   cx.strokeStyle = slow ? '#7CDBFF' : '#C6F432'; cx.lineWidth = 3;
   rr(x, y, w, h, 12); cx.stroke();
   if (slow) {
-    cx.fillStyle = '#7CDBFF'; cx.font = '700 14px Rubik, sans-serif'; cx.textAlign = 'center';
-    cx.fillText('טוען...', player.x, y - 8);
+    cx.fillStyle = '#7CDBFF'; cx.font = '700 18px Rubik, sans-serif'; cx.textAlign = 'center';
+    cx.fillText('איטי...', player.x, y - 10);
   }
 }
 
@@ -408,6 +448,31 @@ cv.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') { player.tx = Math.min(W, player.tx + step); e.preventDefault(); }
 });
 $('go').addEventListener('click', start);
+[['left', -1], ['right', 1]].forEach(([id, d]) => {
+  const b = $(id);
+  const on = (e) => { e.preventDefault(); dir = d; b.classList.add('on'); b.setPointerCapture?.(e.pointerId); };
+  const off = () => { if (dir === d) dir = 0; b.classList.remove('on'); };
+  b.addEventListener('pointerdown', on);
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((x) => b.addEventListener(x, off));
+  b.addEventListener('click', () => { if (player && running) player.tx = Math.max(0, Math.min(W, player.tx + d * W * 0.15)); });
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+
+// pictures for the "how to play" list
+document.querySelectorAll('.how canvas').forEach((c) => {
+  const main = cx; cx = c.getContext('2d'); cx.scale(2, 2); cx.translate(24, 24);
+  const k = c.dataset.k;
+  if (k === 'part') drawPart(PARTS[2], 42);
+  if (k === 'star') drawStar(48);
+  if (k === 'bug') drawBug(44);
+  if (k === 'snail') { cx.translate(0, 2); drawSnail(42); }
+  if (k === 'win') {
+    cx.fillStyle = '#F5F5F0'; rr(-22, -15, 44, 30, 7); cx.fill();
+    cx.fillStyle = '#2B303B'; rr(-22, -15, 44, 9, [7, 7, 0, 0]); cx.fill();
+    cx.strokeStyle = '#C6F432'; cx.lineWidth = 2.5; rr(-22, -15, 44, 30, 7); cx.stroke();
+  }
+  cx = main;
+});
 $('again').addEventListener('click', start);
 $('share').addEventListener('click', async () => {
   const text = `השגתי ${score} נקודות ב"בנו את האתר"! נסו לעקוף אותי: ${location.href.split('#')[0]}`;
