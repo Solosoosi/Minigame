@@ -3,143 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="משחק קצר: תפסו את חלקי האתר ותתחמקו מהבאגים">
+<meta name="description" content="משחק קצר: בונים אתר מחלקים, כמו לגו">
 <title>בנו את האתר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#111318;--panel:#1A1D24;--line:#2E333F;--ink:#F5F5F0;--mute:#A7ADBA;--acc:#C6F432;--bad:#FF6B5B}
+:root{color-scheme:dark;--bg:#111318;--panel:#1A1D24;--line:#2E333F;--ink:#F5F5F0;--mute:#C3C8D2;--acc:#C6F432}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px;min-height:100vh;min-height:100dvh}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{margin:0;font-size:32px;line-height:1.05;font-weight:900}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:10px 14px 14px;display:flex;flex-direction:column;gap:9px;height:100vh;height:100dvh}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;color:inherit;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px}
+h1{margin:0;font-size:28px;line-height:1.05;font-weight:900;margin-inline-end:auto;white-space:nowrap}
 h1 span{color:var(--acc)}
-.tag{font-size:17px;color:#C3C8D2}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:52px}
-button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.icon{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);width:52px;padding:0;display:grid;place-items:center}
-.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hud div{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px 12px}
-.hud small{display:block;font-size:16px;color:#C3C8D2}
-.hud b{font-size:28px;font-weight:900;line-height:1.2}
-.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.plabel{font-size:16px;color:#C3C8D2;margin-bottom:-6px}
-.parts div{border:1.5px dashed var(--line);border-radius:10px;padding:4px 2px;text-align:center;font-size:16px;color:#C3C8D2;transition:background .2s}
-.parts div.on{background:var(--acc);border:1.5px solid var(--acc);color:#111318;font-weight:700}
-.stage{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#0B0D11;flex:1 1 0;min-height:280px;max-height:640px;width:100%;touch-action:none}
-canvas{display:block;width:100%;height:100%}
-.over{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:24px 18px;text-align:center;background:rgba(11,13,17,.97);overflow-y:auto}
+.tool{background:var(--panel);border:1.5px solid var(--line);padding:0 14px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.tool.sq{width:48px;padding:0;justify-content:center}
+.goals{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.goals>b{font-size:15px;color:var(--mute);font-weight:500}
+.goal{white-space:nowrap}
+.goal{display:inline-flex;align-items:center;gap:5px;border:1.5px dashed #4A5160;border-radius:999px;padding:3px 10px;color:var(--mute)}
+.goal.ok{background:var(--acc);border:1.5px solid var(--acc);color:#111318;font-weight:700}
+.goal svg{display:none}.goal.ok svg{display:block}
+
+/* the site being built */
+.win{flex:1 1 0;min-height:150px;display:flex;flex-direction:column;border-radius:18px;border:2px solid #3A404D;background:#FFFFFF;overflow:hidden;position:relative}
+.wbar{flex:none;height:28px;background:#2B303B;display:flex;align-items:center;gap:6px;padding:0 12px}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#FF6B5B}.wbar i:nth-child(2){background:#FFD23F}.wbar i:nth-child(3){background:#C6F432}
+.wbar span{margin-inline-start:auto;font-size:13px;color:#C9CDD6;direction:ltr}
+.site{flex:1;overflow-y:auto;color:#111318;display:flex;flex-direction:column;position:relative}
+.empty{margin:auto;padding:20px;text-align:center;color:#555B66;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.blk{display:block;width:100%;text-align:start;padding:0;border-radius:0;min-height:0;position:relative;border:0;outline:3px solid transparent;outline-offset:-3px;flex:none}
+.blk.sel{outline-color:#2F5BFF}
+.blk.new{animation:snap .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes snap{from{transform:translateY(-26px) scale(.96);opacity:.4}}
+.drop{height:6px;background:#2F5BFF;border-radius:3px;margin:-3px 8px;position:relative;z-index:2;flex:none}
+.blk>span{display:flex}
+.b-menu{align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #E6E7E2;font-size:16px}
+.logo{width:24px;height:24px;border-radius:50%;flex:none}
+.burger{margin-inline-start:auto;width:22px;height:14px;border-block:3px solid #111318;position:relative}
+.burger::after{content:"";position:absolute;inset-inline:0;top:2.5px;border-top:3px solid #111318}
+.b-hero{flex-direction:column;gap:6px;padding:20px 14px}
+.b-hero .h{font-size:24px;font-weight:900;line-height:1.1}
+.cta{align-self:flex-start;border-radius:10px;padding:7px 14px;font-weight:700;font-size:15px;background:#111318;color:#FFFFFF}
+.b-text{flex-direction:column;gap:4px;padding:14px;font-size:15px;color:#3A3F4A}
+.b-text b{font-size:18px;color:#111318}
+.b-photo{height:130px;margin:10px 14px;border-radius:14px;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.b-gal{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 14px}
+.b-gal i{aspect-ratio:1/1;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.b-btn{padding:10px 14px;justify-content:center}
+.b-btn span{border-radius:12px;padding:10px 26px;font-weight:900;font-size:17px;color:#111318}
+.b-form{flex-direction:column;gap:6px;padding:14px;background:#F4F5F1}
+.b-form b{font-size:17px}
+.in{display:block;border:1.5px solid #CFD2C9;border-radius:8px;padding:5px 10px;font-size:14px;color:#6A707B;background:#FFFFFF}
+.send{align-self:flex-start;border-radius:8px;padding:5px 16px;background:#111318;color:#FFFFFF;font-size:14px;font-weight:700}
+.b-hours{flex-direction:column;gap:3px;padding:14px;font-size:15px}
+.b-hours b{font-size:17px;margin-bottom:2px}
+.b-hours span{display:flex;justify-content:space-between;border-bottom:1px dashed #D9DBD3;padding-bottom:3px}
+.b-hours i{font-style:normal}
+.b-map{height:110px;margin:10px 14px;border-radius:14px;background:#E9EDE3;position:relative;overflow:hidden;align-items:flex-end;padding:8px 10px;font-weight:700;font-size:15px}
+.b-wa{padding:10px 14px}
+.b-wa>span{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#111318;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.foot{margin-top:auto;flex:none;background:#111318;color:#C9CDD6;font-size:13px;text-align:center;padding:8px}
+
+/* selected piece toolbar */
+.selbar{display:flex;align-items:center;gap:6px;min-height:48px;font-size:16px;color:var(--mute);flex:none}
+.selbar b{color:var(--ink);margin-inline-end:auto}
+.selbar button{background:var(--panel);border:1.5px solid var(--line);padding:0 12px;font-size:16px;font-weight:700}
+.selbar button:disabled{opacity:.4;cursor:default}
+.selbar .del{border-color:#7A3A34;color:#FFB4AA}
+
+/* the Lego pieces */
+.tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px;padding-top:8px;flex:none}
+.brick{position:relative;border-radius:8px;min-height:60px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#111318;font-weight:700;font-size:14px;line-height:1.1;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.brick::before,.brick::after{content:"";position:absolute;top:-7px;width:16px;height:8px;border-radius:4px 4px 0 0;background:inherit;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.brick::before{right:20%}.brick::after{left:20%}
+.brick svg{width:24px;height:24px}
+.brick:active{transform:translateY(2px)}
+.ghost{position:fixed;z-index:20;pointer-events:none;width:70px;opacity:.92;transform:translate(-50%,-60%) rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.bottom{display:flex;gap:8px;flex:none}
+.done{flex:1;background:var(--acc);color:#111318;font-weight:900;font-size:20px;min-height:56px}
+.done:disabled{background:#2B303B;color:#B4BAC6;cursor:default}
+
+/* full screen panels */
+.over{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:22px 18px;text-align:center;background:rgba(11,13,17,.97);overflow-y:auto}
 .over[hidden]{display:none}
 .over h2{margin:0;font-size:30px;line-height:1.15;font-weight:900}
-.over p{margin:0;color:#E2E5EB;max-width:34ch;font-size:19px}
-.big{background:var(--acc);color:#111318;font-weight:900;font-size:22px;padding:14px 32px;min-height:60px}
-.wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#111318;font-weight:900;font-size:20px;text-decoration:none;border-radius:16px;padding:14px 22px;min-height:60px}
-.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:start;width:100%;max-width:400px}
-.how li{display:flex;align-items:center;gap:14px;font-size:18px;line-height:1.3;background:#1A1D24;border-radius:14px;padding:8px 12px}
-.how canvas{width:48px;height:48px;flex:none}
-.how b{display:block;font-size:19px}
-.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ctrl button{background:var(--panel);color:var(--ink);border:2px solid var(--line);font-size:20px;font-weight:700;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none}
-.ctrl button:active,.ctrl button.on{background:var(--acc);color:#111318;border-color:var(--acc)}
+.over p{margin:0;max-width:34ch;color:#E2E5EB}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px;text-align:start}
+.steps li{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.3}
+.steps li>span:first-child{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#111318;font-weight:900;display:grid;place-items:center}
+.bizs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:420px}
+.biz{background:var(--panel);border:2px solid var(--line);min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:16px;font-weight:700;padding:6px}
+.biz svg{width:30px;height:30px}
+.biz[aria-pressed=true]{border-color:var(--acc);background:#2A3314}
+label{font-size:17px;display:flex;flex-direction:column;gap:6px;width:100%;max-width:420px;text-align:start}
+label[hidden]{display:none}
+input{font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#0B0D11;color:var(--ink);min-height:52px}
+.big{background:var(--acc);color:#111318;font-weight:900;font-size:22px;padding:12px 32px;min-height:60px}
+.ghostbtn{border:2px solid var(--line);padding:10px 20px;font-size:18px}
+.wa{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:#111318;font-weight:900;font-size:20px;text-decoration:none;border-radius:16px;padding:12px 22px;min-height:60px;line-height:1.25}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:12px 20px;font-size:18px}
-footer{font-size:16px;color:#C3C8D2;text-align:center}
-@media(max-height:700px){.tag,footer,.plabel{display:none}.stage{min-height:220px}.hud b{font-size:24px}}
-@media(prefers-reduced-motion:reduce){.parts div{transition:none}}
+.stars{display:flex;gap:6px;justify-content:center}
+.stars svg{width:36px;height:36px}
+@media(max-height:620px){h1{font-size:24px}.brick{min-height:52px;font-size:13px}.brick svg{width:20px;height:20px}.goals{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.blk.new{animation:none}.brick:active{transform:none}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div>
 <h1>בנו את <span>האתר</span></h1>
-<div class="tag">משחק קצר של 45 שניות</div>
-</div>
-<button class="icon" id="mute" aria-label="השתקה" aria-pressed="false">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-</button>
+<button class="tool sq" id="mute" aria-label="השתקה" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+<button class="tool" id="restart" aria-label="התחלה מחדש"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg>מחדש</button>
 </header>
 
-<div class="hud" aria-live="polite">
-<div><small>נקודות</small><b id="score">0</b></div>
-<div><small>שניות</small><b id="time">45</b></div>
-<div><small>לבבות</small><b id="lives">3</b></div>
+<div class="goals" id="goals" aria-live="polite"></div>
+
+<div class="win" id="win">
+<div class="wbar"><i></i><i></i><i></i><span id="url">www.mysite.co.il</span></div>
+<div class="site" id="site"></div>
 </div>
 
-<div class="plabel">חלקי האתר שאספתם:</div>
-<div class="parts" id="parts" aria-label="חלקי האתר שנאספו"></div>
+<div class="selbar" id="selbar"></div>
 
-<div class="stage" id="stage">
-<canvas id="cv" tabindex="0" aria-label="לוח המשחק. גררו או השתמשו בחצים כדי להזיז את החלון"></canvas>
+<div class="tray" id="tray" aria-label="חלקים לבנייה"></div>
+
+<div class="bottom">
+<button class="tool" id="undo" aria-label="ביטול הפעולה האחרונה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H9a5 5 0 0 0 0 10h2"/></svg>ביטול</button>
+<button class="done" id="done">האתר מוכן!</button>
+</div>
+</main>
 
 <div class="over" id="start">
-<h2>איך משחקים?</h2>
-<ul class="how">
-<li><canvas data-k="win" width="96" height="96" aria-hidden="true"></canvas><span><b>זה החלון שלכם</b>הזיזו אותו עם האצבע, או עם הכפתורים למטה</span></li>
-<li><canvas data-k="part" width="96" height="96" aria-hidden="true"></canvas><span><b>תפסו ריבועים ירוקים</b>כל ריבוע הוא חלק באתר</span></li>
-<li><canvas data-k="star" width="96" height="96" aria-hidden="true"></canvas><span><b>כוכב צהוב: בונוס</b>50 נקודות</span></li>
-<li><canvas data-k="bug" width="96" height="96" aria-hidden="true"></canvas><span><b>היזהרו מהחרק האדום</b>הוא לוקח לב אחד</span></li>
-<li><canvas data-k="snail" width="96" height="96" aria-hidden="true"></canvas><span><b>חילזון כחול</b>מאט את החלון לרגע</span></li>
-</ul>
-<button class="big" id="go">התחילו לשחק</button>
+<h2>בנו אתר בעצמכם</h2>
+<ol class="steps">
+<li><span>1</span><span>בחרו לאיזה עסק בונים</span></li>
+<li><span>2</span><span>לחצו על חלק צבעוני למטה, והוא נוסף לאתר. אפשר גם לגרור אותו למקום שתרצו</span></li>
+<li><span>3</span><span>כשהאתר נראה לכם טוב, לחצו על <b>האתר מוכן!</b></span></li>
+</ol>
+<div class="bizs" id="bizs"></div>
+<label id="nameWrap" hidden>איך קוראים לעסק?<input id="bizName" maxlength="24" placeholder="למשל: הקפה של דנה" autocomplete="off"></label>
+<button class="big" id="go">יאללה, בונים</button>
 </div>
 
 <div class="over" id="end" hidden>
-<h2 id="endTitle">האתר עלה לאוויר!</h2>
+<h2 id="endTitle"></h2>
+<div class="stars" id="stars" aria-hidden="true"></div>
 <p id="endText"></p>
-<p id="best" class="tag"></p>
-<p style="font-weight:700;color:var(--ink)">רוצים אתר אמיתי לעסק שלכם?</p>
+<p style="font-weight:700">רוצים אתר אמיתי לעסק שלכם?</p>
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1-1.6-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>
-<span>שלחו לי הודעה<br><span id="phone" dir="ltr" style="white-space:nowrap;font-size:24px"></span></span>
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.2c0 3 2.8 5.8 5.8 5.8l1-1.6-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>
+<span>שלחו לי הודעה<br><span dir="ltr" style="white-space:nowrap;font-size:24px">054-320-4301</span></span>
 </a>
 <div class="row">
-<button class="big" id="again">עוד פעם</button>
-<button class="ghost" id="share">העתקת התוצאה</button>
+<button class="big" id="back">להמשיך לבנות</button>
+<button class="ghostbtn" id="again">אתר חדש</button>
 </div>
-<p id="copied" class="tag" aria-live="polite"></p>
+<button class="ghostbtn" id="share">העתקת קישור למשחק</button>
+<p id="copied" aria-live="polite" style="font-size:16px;color:var(--mute)"></p>
 </div>
-</div>
-
-<div class="ctrl">
-<button id="right" aria-label="הזזה ימינה"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>ימינה</button>
-<button id="left" aria-label="הזזה שמאלה">שמאלה<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-</div>
-
-<footer>בניית אתרים לעסקים · <span dir="ltr">054-320-4301</span></footer>
-</main>
 
 <script>
 {
-const PHONE_SHOW = '054-320-4301';  
 const PHONE_WA = '972543204301';
-
-const PARTS = [
-  { id: 'head', name: 'תפריט', draw: 'menu' },
-  { id: 'hero', name: 'כותרת', draw: 'hero' },
-  { id: 'gal', name: 'גלריה', draw: 'img' },
-  { id: 'form', name: 'טופס', draw: 'form' },
-  { id: 'wa', name: 'וואטסאפ', draw: 'chat' },
-  { id: 'mob', name: 'מובייל', draw: 'phone' }
-];
-const GAME_SECONDS = 45;
 const $ = (i) => document.getElementById(i);
-const cv = $('cv'), stage = $('stage');
-let cx = cv.getContext('2d');
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let W = 0, H = 0, dpr = 1;
+const svg = (d, w = 2.2) => `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
-$('parts').innerHTML = PARTS.map((p) => `<div data-id="${p.id}">${p.name}</div>`).join('');
-$('phone').textContent = PHONE_SHOW;
+const BIZ = {
+  hair: { label: 'מספרה', name: 'המספרה', tag: 'תספורת שאתם אוהבים', about: 'מספרה שכונתית עם יחס אישי ותורים בלי המתנה.', cta: 'קביעת תור', color: '#FF8A65', url: 'hair', icon: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8.2 14.8L19 3M15.8 14.8L5 3"/>' },
+  pizza: { label: 'פיצרייה', name: 'הפיצרייה', tag: 'פיצה חמה מהטאבון', about: 'בצק טרי כל בוקר, רטבים שלנו ומשלוחים לכל השכונה.', cta: 'להזמנה', color: '#FFB020', url: 'pizza', icon: '<path d="M12 21L3 6c6-3 12-3 18 0z"/><circle cx="10" cy="9" r="1.2"/><circle cx="14" cy="11.5" r="1.2"/><circle cx="12" cy="15.5" r="1"/>' },
+  yoga: { label: 'יוגה', name: 'סטודיו ליוגה', tag: 'נושמים. נמתחים. נרגעים.', about: 'שיעורים בקבוצות קטנות לכל הרמות, בבוקר ובערב.', cta: 'לשיעור ניסיון', color: '#8EA6FF', url: 'yoga', icon: '<circle cx="12" cy="5" r="2"/><path d="M12 8v6M5 11l7 3 7-3M6 20l6-6 6 6"/>' },
+  flowers: { label: 'פרחים', name: 'חנות הפרחים', tag: 'זרים שמשמחים', about: 'זרים טריים לכל אירוע, עם משלוח עד הבית.', cta: 'להזמין זר', color: '#F27BB0', url: 'flowers', icon: '<circle cx="12" cy="8" r="2.2"/><path d="M12 5.8c0-3 3.5-3 3.5 0 3 0 3 3.5 0 3.5 0 3-3.5 3-3.5 0-3 0-3.5-3.5 0-3.5 0-3 3.5-3 3.5 0z"/><path d="M12 12v9M12 17c-2-2-4-2-5-1M12 18.5c2-2 4-2 5-1"/>' },
+  cafe: { label: 'בית קפה', name: 'בית הקפה', tag: 'הקפה הכי טוב בשכונה', about: 'קפה טרי, מאפים מהתנור ומקום נעים לשבת.', cta: 'לתפריט', color: '#C89B6D', url: 'cafe', icon: '<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>' },
+  mine: { label: 'העסק שלי', name: 'העסק שלי', tag: 'ברוכים הבאים', about: 'כאן מספרים על העסק, מה אתם עושים ולמה כדאי לבחור בכם.', cta: 'צרו קשר', color: '#C6F432', url: 'mysite', icon: '<path d="M4 10h16v10H4zM3 10l2-6h14l2 6M10 20v-5h4v5"/>' }
+};
 
-let best = 0;
-try { best = +localStorage.getItem('build-site-best') || 0; } catch (e) {}
+const PIECES = [
+  { id: 'menu', name: 'תפריט', color: '#FF6B5B', icon: '<path d="M4 7h16M4 12h16M4 17h16"/>' },
+  { id: 'hero', name: 'כותרת', color: '#FFD23F', icon: '<path d="M5 5v14M15 5v14M5 12h10M19 9v10"/>' },
+  { id: 'text', name: 'טקסט', color: '#5B8CFF', icon: '<path d="M4 6h16M4 10h16M4 14h12M4 18h8"/>' },
+  { id: 'photo', name: 'תמונה', color: '#C6F432', icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/>' },
+  { id: 'gal', name: 'גלריה', color: '#FF9F43', icon: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>' },
+  { id: 'btn', name: 'כפתור', color: '#5B8CFF', icon: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M9 12h6"/>' },
+  { id: 'form', name: 'טופס', color: '#FFD23F', icon: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M3 20h8"/>' },
+  { id: 'hours', name: 'שעות', color: '#FF9F43', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  { id: 'map', name: 'מפה', color: '#C6F432', icon: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>' },
+  { id: 'wa', name: 'וואטסאפ', color: '#FF6B5B', icon: '<path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/>' }
+];
+const P = Object.fromEntries(PIECES.map((p) => [p.id, p]));
+const GOALS = [
+  { t: 'תפריט', ok: (b) => b.includes('menu') },
+  { t: 'כותרת', ok: (b) => b.includes('hero') },
+  { t: 'תמונה', ok: (b) => b.includes('photo') || b.includes('gal') },
+  { t: 'יצירת קשר', ok: (b) => ['btn', 'form', 'wa'].some((x) => b.includes(x)) }
+];
+
+// ---- state, kept between visits ----
+let S = { biz: 'hair', name: '', blocks: [] }, sel = -1, fresh = -1, past = [];
+try { const d = JSON.parse(localStorage.getItem('site-builder') || 'null'); if (d && BIZ[d.biz] && Array.isArray(d.blocks)) S = { biz: d.biz, name: String(d.name || ''), blocks: d.blocks.filter((x) => P[x]) }; } catch (e) {}
+const save = () => { try { localStorage.setItem('site-builder', JSON.stringify(S)); } catch (e) {} };
+const biz = () => { const b = BIZ[S.biz]; return { ...b, name: S.biz === 'mine' && S.name.trim() ? S.name.trim() : b.name }; };
 
 // ---- sound ----
 let ac = null, muted = false;
-function beep(f, d = 0.08, type = 'square', vol = 0.05) {
+function beep(f, d = 0.07, type = 'square', vol = 0.05) {
   if (muted) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -150,337 +222,158 @@ function beep(f, d = 0.08, type = 'square', vol = 0.05) {
     o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
   } catch (e) {}
 }
-$('mute').addEventListener('click', () => {
-  muted = !muted;
-  $('mute').setAttribute('aria-pressed', muted);
-  $('wave').style.display = muted ? 'none' : '';
+const click = () => { beep(320, 0.05, 'square', 0.06); setTimeout(() => beep(640, 0.05, 'triangle', 0.05), 45); };
+$('mute').addEventListener('click', () => { muted = !muted; $('mute').setAttribute('aria-pressed', muted); $('wave').style.display = muted ? 'none' : ''; });
+
+// ---- drawing the site ----
+function block(id, b) {
+  const tint = `color-mix(in srgb, ${b.color} 30%, #ffffff)`;
+  switch (id) {
+    case 'menu': return `<span class="b-menu"><span class="logo" style="background:${b.color}"></span><b>${esc(b.name)}</b><span class="burger"></span></span>`;
+    case 'hero': return `<span class="b-hero" style="background:${tint}"><span class="h">${esc(b.tag)}</span><span>${esc(b.name)}</span><span class="cta">${esc(b.cta)}</span></span>`;
+    case 'text': return `<span class="b-text"><b>קצת עלינו</b><span>${esc(b.about)}</span></span>`;
+    case 'photo': return `<span class="b-photo" style="background:${b.color}"><svg width="100%" height="60" viewBox="0 0 300 60" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0" aria-hidden="true"><path d="M0 60L80 20L150 50L230 10L300 60Z" fill="rgba(0,0,0,.14)"/></svg><span style="width:64px;height:64px;color:#111318;position:relative">${svg(b.icon, 1.6)}</span></span>`;
+    case 'gal': return `<span class="b-gal">${[30, 55, 80].map((k) => `<i style="background:color-mix(in srgb, ${b.color} ${k}%, #ffffff)"><span style="width:26px;height:26px;color:#111318;opacity:.7">${svg(b.icon, 1.8)}</span></i>`).join('')}</span>`;
+    case 'btn': return `<span class="b-btn"><span style="background:${b.color}">${esc(b.cta)}</span></span>`;
+    case 'form': return `<span class="b-form"><b>השאירו פרטים</b><span class="in">שם</span><span class="in">טלפון</span><span class="send">שליחה</span></span>`;
+    case 'hours': return `<span class="b-hours"><b>שעות פתיחה</b><span><i>א׳–ה׳</i><i dir="ltr">09:00–19:00</i></span><span><i>ו׳</i><i dir="ltr">09:00–14:00</i></span></span>`;
+    case 'map': return `<span class="b-map"><svg width="100%" height="100%" viewBox="0 0 300 110" preserveAspectRatio="none" style="position:absolute;inset:0" aria-hidden="true"><path d="M0 70H300M120 0V110M0 25L300 95" stroke="#FFFFFF" stroke-width="10"/></svg><svg width="34" height="34" viewBox="0 0 24 24" style="position:absolute;top:22px;left:calc(40% - 17px)" aria-hidden="true"><path d="M12 22s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 15.8 12 22 12 22z" fill="${b.color}" stroke="#111318" stroke-width="1.6"/><circle cx="12" cy="10.5" r="2.5" fill="#111318"/></svg><span style="position:relative">איך מגיעים</span></span>`;
+    case 'wa': return `<span class="b-wa"><span><span style="width:20px;height:20px;display:inline-block">${svg('<path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/>')}</span>כתבו לנו בוואטסאפ</span></span>`;
+  }
+  return '';
+}
+
+function render() {
+  const b = biz(), bl = S.blocks;
+  $('url').textContent = `www.${b.url}.co.il`;
+  $('site').innerHTML = (bl.length ? bl.map((id, i) => `<button class="blk${i === sel ? ' sel' : ''}${i === fresh ? ' new' : ''}" data-i="${i}" aria-label="${P[id].name}: לחצו כדי להזיז או להסיר">${block(id, b)}</button>`).join('')
+    : `<div class="empty"><b style="color:#111318">האתר עדיין ריק</b>לחצו על חלק צבעוני למטה<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111318" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>`)
+    + `<div class="foot">© ${esc(b.name)}</div>`;
+  $('goals').innerHTML = '<b>משימות:</b>' + GOALS.map((g) => `<span class="goal${g.ok(bl) ? ' ok' : ''}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${g.t}</span>`).join('');
+  $('selbar').innerHTML = sel >= 0 && bl[sel]
+    ? `<b>${P[bl[sel]].name}</b><button id="up"${sel === 0 ? ' disabled' : ''}>למעלה</button><button id="down"${sel === bl.length - 1 ? ' disabled' : ''}>למטה</button><button class="del" id="del">הסרה</button>`
+    : `<span>${bl.length ? 'לחצו על חלק באתר כדי להזיז או להסיר אותו' : ''}</span>`;
+  $('done').disabled = bl.length < 3;
+  $('done').textContent = bl.length < 3 ? `הוסיפו עוד ${3 - bl.length} ${3 - bl.length === 1 ? 'חלק' : 'חלקים'}` : 'האתר מוכן!';
+  $('undo').disabled = !past.length;
+  $('undo').style.opacity = past.length ? 1 : 0.45;
+  if (fresh >= 0) {
+    $('site').querySelector(`[data-i="${fresh}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    fresh = -1;
+  }
+  save();
+}
+
+function change(fn) { past.push(S.blocks.slice()); if (past.length > 50) past.shift(); fn(); render(); }
+function add(id, at = S.blocks.length) { change(() => { S.blocks.splice(at, 0, id); fresh = at; sel = -1; }); click(); }
+
+$('site').addEventListener('click', (e) => {
+  const el = e.target.closest('.blk'); if (!el) return;
+  const i = +el.dataset.i; sel = sel === i ? -1 : i; render(); beep(500, 0.04, 'triangle');
+});
+$('selbar').addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id; if (!id) return;
+  const bl = S.blocks;
+  if (id === 'up' && sel > 0) change(() => { [bl[sel - 1], bl[sel]] = [bl[sel], bl[sel - 1]]; sel--; fresh = sel; });
+  if (id === 'down' && sel < bl.length - 1) change(() => { [bl[sel + 1], bl[sel]] = [bl[sel], bl[sel + 1]]; sel++; fresh = sel; });
+  if (id === 'del') { change(() => { bl.splice(sel, 1); sel = -1; }); beep(180, 0.12, 'triangle'); return; }
+  click();
+});
+$('undo').addEventListener('click', () => { if (!past.length) return; S.blocks = past.pop(); sel = -1; render(); beep(260, 0.08, 'triangle'); });
+
+// ---- the tray: tap to add, or drag into place ----
+$('tray').innerHTML = PIECES.map((p) => `<button class="brick" data-id="${p.id}" style="background:${p.color}" aria-label="הוספת ${p.name}">${svg(p.icon)}${p.name}</button>`).join('');
+let drag = null;
+function dropIndex(y) {
+  const els = [...$('site').querySelectorAll('.blk')];
+  for (let i = 0; i < els.length; i++) { const r = els[i].getBoundingClientRect(); if (y < r.top + r.height / 2) return i; }
+  return els.length;
+}
+function overSite(x, y) { const r = $('win').getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; }
+function showDrop(i) {
+  $('site').querySelector('.drop')?.remove();
+  if (i < 0) return;
+  const line = document.createElement('div'); line.className = 'drop';
+  const els = $('site').querySelectorAll('.blk');
+  if (i < els.length) els[i].before(line); else $('site').querySelector('.foot').before(line);
+}
+$('tray').addEventListener('pointerdown', (e) => {
+  const br = e.target.closest('.brick'); if (!br) return;
+  drag = { id: br.dataset.id, br, x: e.clientX, y: e.clientY, moving: false, ghost: null };
+  br.setPointerCapture?.(e.pointerId);
+});
+$('tray').addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.moving && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 10) {
+    drag.moving = true;
+    drag.ghost = drag.br.cloneNode(true); drag.ghost.classList.add('ghost'); document.body.append(drag.ghost);
+  }
+  if (drag.moving) {
+    drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+    showDrop(overSite(e.clientX, e.clientY) ? dropIndex(e.clientY) : -1);
+  }
+});
+function endDrag(e, cancel) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.ghost?.remove(); showDrop(-1);
+  if (cancel) return;
+  if (!d.moving) add(d.id);
+  else if (overSite(e.clientX, e.clientY)) add(d.id, dropIndex(e.clientY));
+}
+$('tray').addEventListener('pointerup', (e) => endDrag(e, false));
+$('tray').addEventListener('pointercancel', (e) => endDrag(e, true));
+$('tray').addEventListener('click', (e) => { if (e.detail === 0) { const br = e.target.closest('.brick'); if (br) add(br.dataset.id); } }); // keyboard
+$('tray').addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ---- start screen ----
+$('bizs').innerHTML = Object.entries(BIZ).map(([k, b]) => `<button class="biz" data-k="${k}" aria-pressed="${k === S.biz}"><span style="color:${b.color};width:30px;height:30px">${svg(b.icon, 2)}</span>${b.label}</button>`).join('');
+$('bizName').value = S.name;
+$('nameWrap').hidden = S.biz !== 'mine';
+$('bizs').addEventListener('click', (e) => {
+  const b = e.target.closest('.biz'); if (!b) return;
+  S.biz = b.dataset.k;
+  $('bizs').querySelectorAll('.biz').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  $('nameWrap').hidden = S.biz !== 'mine';
+  if (S.biz === 'mine') $('bizName').focus();
+  beep(500, 0.05, 'triangle'); save();
+});
+$('bizName').addEventListener('input', () => { S.name = $('bizName').value; save(); });
+$('go').addEventListener('click', () => { $('start').hidden = true; sel = -1; render(); click(); });
+$('restart').addEventListener('click', () => {
+  if (S.blocks.length) past.push(S.blocks.slice());
+  S.blocks = []; sel = -1; render();
+  $('go').textContent = 'יאללה, בונים';
+  $('start').hidden = false;
 });
 
-// ---- layout ----
-function resize() {
-  const r = stage.getBoundingClientRect();
-  dpr = Math.min(2, window.devicePixelRatio || 1);
-  W = r.width; H = r.height;
-  cv.width = W * dpr; cv.height = H * dpr;
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!running) drawScene(0);
-}
-const ro = new ResizeObserver(resize);
-ro.observe(stage);
-
-// ---- state ----
-let running = false, dir = 0, ready = 0, items = [], pops = [], player, score, lives, timeLeft, got, spawnT, last, slowUntil, shake, combo, launched, stars;
-function reset() {
-  player = { x: W / 2, tx: W / 2, w: Math.max(110, W * 0.32) };
-  items = []; pops = []; score = 0; lives = 3; timeLeft = GAME_SECONDS; got = new Set();
-  spawnT = 0; ready = 3; slowUntil = 0; shake = 0; combo = 0; launched = false;
-  document.querySelectorAll('#parts div').forEach((d) => d.classList.remove('on'));
-  hud();
-}
-stars = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.4 }));
-
-function hud() {
-  $('score').textContent = score;
-  $('time').textContent = Math.ceil(timeLeft);
-  $('lives').textContent = '♥'.repeat(Math.max(0, lives)) || '0';
-  $('lives').setAttribute('aria-label', `${Math.max(0, lives)} לבבות`);
-}
-
-function spawn(t) {
-  const left = t / GAME_SECONDS; // 0..1 elapsed
-  const r = Math.random();
-  let kind;
-  if (t < 6) kind = 'part';
-  else if (r < 0.1 + left * 0.12) kind = 'bug';
-  else if (r < 0.15 + left * 0.13) kind = 'snail';
-  else if (r < 0.22 + left * 0.13) kind = 'star';
-  else kind = 'part';
-  // prefer parts not yet caught
-  let part = null;
-  if (kind === 'part') {
-    const missing = PARTS.filter((p) => !got.has(p.id));
-    const pool = missing.length && Math.random() < 0.6 ? missing : PARTS;
-    part = pool[Math.floor(Math.random() * pool.length)];
-  }
-  const s = Math.max(56, Math.min(76, W * 0.18));
-  items.push({
-    kind, part, s,
-    x: s / 2 + 8 + Math.random() * (W - s - 16),
-    y: -s,
-    v: (H * (0.2 + left * 0.3)) * (0.9 + Math.random() * 0.2),
-    rot: (Math.random() - 0.5) * 0.4,
-    wob: Math.random() * 6
-  });
-}
-
-function start() {
-  resize(); reset();
-  $('start').hidden = true; $('end').hidden = true;
-  running = true; last = performance.now();
-  cv.focus({ preventScroll: true });
-  beep(520, 0.1); setTimeout(() => beep(780, 0.12), 110);
-  requestAnimationFrame(loop);
-}
-
-function finish() {
-  running = false;
-  const n = got.size;
-  const isBest = score > best;
-  if (isBest) { best = score; try { localStorage.setItem('build-site-best', best); } catch (e) {} }
-  $('endTitle').textContent = n === PARTS.length ? 'האתר עלה לאוויר!' : lives <= 0 ? 'הבאגים ניצחו הפעם' : 'כמעט! האתר חצי מוכן';
-  $('endText').textContent = `צברתם ${score} נקודות ובניתם ${Math.round((n / PARTS.length) * 100)}% מהאתר: ${n} מתוך ${PARTS.length} חלקים.`;
-  $('best').textContent = isBest && score > 0 ? 'שיא חדש!' : `השיא שלכם: ${best}`;
-  const msg = `היי! שיחקתי ב"בנו את האתר" והשגתי ${score} נקודות. אשמח לשמוע על אתר לעסק שלי`;
+// ---- the end ----
+const star = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z" fill="${on ? '#FFD23F' : '#2E333F'}"/></svg>`;
+$('done').addEventListener('click', () => {
+  const b = biz(), bl = S.blocks;
+  const n = GOALS.filter((g) => g.ok(bl)).length;
+  $('endTitle').textContent = n === GOALS.length ? 'וואו, איזה אתר!' : 'יפה! האתר מוכן';
+  $('stars').innerHTML = GOALS.map((g, i) => star(i < n)).join('');
+  $('endText').textContent = n === GOALS.length
+    ? `בניתם אתר בשביל ${b.name} מ-${bl.length} חלקים, והשלמתם את כל המשימות.`
+    : `בניתם אתר בשביל ${b.name} מ-${bl.length} חלקים. השלמתם ${n} מתוך ${GOALS.length} משימות.`;
+  const msg = `היי! בניתי אתר בשביל ${b.name} במשחק "בנו את האתר". אשמח לשמוע על אתר אמיתי לעסק שלי`;
   $('wa').href = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
   $('copied').textContent = '';
   $('end').hidden = false;
-  beep(n === PARTS.length ? 880 : 260, 0.25, 'triangle', 0.07);
-  $('again').focus();
-}
-
-function catchItem(it) {
-  if (it.kind === 'bug') {
-    lives--; combo = 0; shake = 10; beep(140, 0.2, 'sawtooth', 0.06);
-    pops.push({ x: it.x, y: it.y, t: 0, text: 'באג!', c: '#FF6B5B' });
-    if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
-  } else if (it.kind === 'snail') {
-    slowUntil = performance.now() + 2500; combo = 0; beep(200, 0.25, 'triangle');
-    pops.push({ x: it.x, y: it.y, t: 0, text: 'טעינה איטית...', c: '#7CDBFF' });
-  } else if (it.kind === 'star') {
-    score += 50; combo++; beep(990, 0.1); setTimeout(() => beep(1320, 0.12), 90);
-    pops.push({ x: it.x, y: it.y, t: 0, text: 'לקוח חדש! +50', c: '#FFD23F' });
-  } else {
-    combo++;
-    const pts = 10 + Math.min(combo - 1, 5) * 2;
-    score += pts; beep(600 + combo * 40, 0.07);
-    const fresh = !got.has(it.part.id);
-    got.add(it.part.id);
-    document.querySelector(`#parts [data-id="${it.part.id}"]`).classList.add('on');
-    pops.push({ x: it.x, y: it.y, t: 0, text: fresh ? `${it.part.name} נוסף!` : `+${pts}`, c: '#C6F432' });
-    if (!launched && got.size === PARTS.length) {
-      launched = true; score += 100;
-      pops.push({ x: W / 2, y: H * 0.4, t: 0, text: 'האתר באוויר! +100', c: '#C6F432', big: true });
-      [660, 880, 1100].forEach((f, i) => setTimeout(() => beep(f, 0.14, 'triangle', 0.06), i * 120));
-    }
-  }
-  hud();
-}
-
-function loop(now) {
-  if (!running) return;
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (ready > 0) {
-    const before = Math.ceil(ready);
-    ready -= dt;
-    if (Math.ceil(ready) !== before && ready > 0) beep(440, 0.08);
-    movePlayer(dt, now);
-    drawScene(now);
-    requestAnimationFrame(loop);
-    return;
-  }
-  timeLeft -= dt;
-  const elapsed = GAME_SECONDS - timeLeft;
-  spawnT -= dt;
-  if (spawnT <= 0) { spawn(elapsed); spawnT = Math.max(0.6, 1.2 - elapsed * 0.014); }
-  movePlayer(dt, now);
-
-  const py = H - 64;
-  for (const it of items) {
-    it.y += it.v * dt; it.wob += dt * 4;
-    if (!it.done && it.y + it.s * 0.4 >= py && it.y - it.s * 0.4 <= py + 30 && Math.abs(it.x - player.x) < player.w / 2 + it.s * 0.3) {
-      it.done = true; catchItem(it);
-    }
-    if (it.y > H + it.s) it.done = true;
-  }
-  items = items.filter((i) => !i.done);
-  pops.forEach((p) => (p.t += dt)); pops = pops.filter((p) => p.t < 1);
-  if (shake > 0) shake = Math.max(0, shake - dt * 40);
-  hud();
-  drawScene(now);
-  if (timeLeft <= 0 || lives <= 0) { timeLeft = Math.max(0, timeLeft); hud(); finish(); return; }
-  requestAnimationFrame(loop);
-}
-
-function movePlayer(dt, now) {
-  if (dir) player.tx = Math.max(0, Math.min(W, player.tx + dir * W * 1.1 * dt));
-  const follow = now < slowUntil ? 3 : 16;
-  player.x += (player.tx - player.x) * Math.min(1, follow * dt);
-  player.x = Math.max(player.w / 2, Math.min(W - player.w / 2, player.x));
-}
-
-// ---- drawing ----
-function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
-
-function drawScene(now) {
-  cx.save();
-  cx.clearRect(0, 0, W, H);
-  if (shake && !reduce.matches) cx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
-  // night grid
-  cx.fillStyle = '#0B0D11'; cx.fillRect(-20, -20, W + 40, H + 40);
-  cx.strokeStyle = 'rgba(198,244,50,0.06)'; cx.lineWidth = 1;
-  for (let x = 0; x < W; x += 32) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
-  for (let y = 0; y < H; y += 32) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
-  cx.fillStyle = 'rgba(245,245,240,0.5)';
-  for (const s of stars) { cx.beginPath(); cx.arc(s.x * W, s.y * H * 0.7, s.r, 0, 7); cx.fill(); }
-
-  for (const it of items) drawItem(it);
-  if (player) drawPlayer(now);
-  for (const p of pops) {
-    cx.globalAlpha = 1 - p.t;
-    cx.fillStyle = p.c; cx.textAlign = 'center';
-    cx.font = `900 ${p.big ? 30 : 22}px Rubik, sans-serif`;
-    cx.fillText(p.text, Math.max(70, Math.min(W - 70, p.x)), p.y - 20 - p.t * 40);
-    cx.globalAlpha = 1;
-  }
-  if (running && ready > 0) {
-    cx.fillStyle = 'rgba(11,13,17,.6)'; cx.fillRect(0, 0, W, H);
-    cx.textAlign = 'center'; cx.fillStyle = '#C6F432';
-    cx.font = '900 96px Rubik, sans-serif'; cx.fillText(Math.ceil(ready), W / 2, H * 0.42);
-    cx.fillStyle = '#F5F5F0'; cx.font = '700 22px Rubik, sans-serif';
-    cx.fillText('הזיזו את החלון ימינה ושמאלה', W / 2, H * 0.42 + 56);
-    const ay = H - 92;
-    cx.strokeStyle = '#C6F432'; cx.lineWidth = 5; cx.lineCap = 'round'; cx.lineJoin = 'round';
-    [[-1, player.x - player.w / 2 - 14], [1, player.x + player.w / 2 + 14]].forEach(([d, ax]) => {
-      cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(ax + d * 34, ay);
-      cx.moveTo(ax + d * 22, ay - 12); cx.lineTo(ax + d * 34, ay); cx.lineTo(ax + d * 22, ay + 12); cx.stroke();
-    });
-  }
-  cx.restore();
-}
-
-function drawPlayer(now) {
-  const slow = now < slowUntil;
-  const w = player.w, h = 54, x = player.x - w / 2, y = H - 64;
-  // browser window
-  cx.fillStyle = '#F5F5F0'; rr(x, y, w, h, 12); cx.fill();
-  cx.fillStyle = '#2B303B'; rr(x, y, w, 16, [12, 12, 0, 0]); cx.fill();
-  ['#FF6B5B', '#FFD23F', '#C6F432'].forEach((c, i) => { cx.fillStyle = c; cx.beginPath(); cx.arc(x + w - 12 - i * 11, y + 8, 3.5, 0, 7); cx.fill(); });
-  // the site being built inside
-  const n = got ? got.size : 0;
-  const ix = x + 8, iw = w - 16;
-  for (let i = 0; i < 6; i++) {
-    cx.fillStyle = i < n ? '#111318' : '#DDE0D8';
-    const bh = i === 1 ? 8 : 4;
-    const yy = y + 21 + [0, 6, 17, 23, 29, 35][i];
-    const ww = i === 1 ? iw * 0.7 : i % 2 ? iw * 0.5 : iw;
-    rr(ix + iw - ww, yy, ww, bh, 2); cx.fill();
-  }
-  cx.strokeStyle = slow ? '#7CDBFF' : '#C6F432'; cx.lineWidth = 3;
-  rr(x, y, w, h, 12); cx.stroke();
-  if (slow) {
-    cx.fillStyle = '#7CDBFF'; cx.font = '700 18px Rubik, sans-serif'; cx.textAlign = 'center';
-    cx.fillText('איטי...', player.x, y - 10);
-  }
-}
-
-function drawItem(it) {
-  const { x, y, s } = it;
-  cx.save(); cx.translate(x, y); cx.rotate(it.rot + Math.sin(it.wob) * 0.08);
-  if (it.kind === 'bug') drawBug(s);
-  else if (it.kind === 'snail') drawSnail(s);
-  else if (it.kind === 'star') drawStar(s);
-  else drawPart(it.part, s);
-  cx.restore();
-}
-
-function drawPart(p, s) {
-  cx.fillStyle = '#C6F432'; rr(-s / 2, -s / 2, s, s, 14); cx.fill();
-  cx.strokeStyle = '#111318'; cx.fillStyle = '#111318'; cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.lineJoin = 'round';
-  const k = s / 56;
-  cx.save(); cx.scale(k, k); cx.translate(0, -5);
-  const d = p.draw;
-  if (d === 'menu') { [-8, 0, 8].forEach((yy) => { cx.beginPath(); cx.moveTo(-12, yy); cx.lineTo(12, yy); cx.stroke(); }); }
-  if (d === 'hero') { rr(-14, -11, 28, 7, 2); cx.fill(); rr(-14, 0, 18, 4, 2); cx.fill(); rr(-14, 7, 22, 4, 2); cx.fill(); }
-  if (d === 'img') { rr(-14, -11, 28, 22, 4); cx.stroke(); cx.beginPath(); cx.moveTo(-14, 9); cx.lineTo(-4, -1); cx.lineTo(3, 6); cx.lineTo(8, 1); cx.lineTo(14, 7); cx.stroke(); cx.beginPath(); cx.arc(7, -5, 2.6, 0, 7); cx.fill(); }
-  if (d === 'form') { rr(-14, -12, 28, 7, 2); cx.stroke(); rr(-14, -2, 28, 7, 2); cx.stroke(); rr(-14, 8, 14, 6, 2); cx.fill(); }
-  if (d === 'chat') { cx.beginPath(); cx.arc(0, -1, 12, 0.6, Math.PI * 2 + 0.3); cx.lineTo(-11, 11); cx.closePath(); cx.stroke(); [-5, 0, 5].forEach((xx) => { cx.beginPath(); cx.arc(xx, -1, 1.6, 0, 7); cx.fill(); }); }
-  if (d === 'phone') { rr(-8, -14, 16, 26, 4); cx.stroke(); cx.beginPath(); cx.moveTo(-3, 8); cx.lineTo(3, 8); cx.stroke(); }
-  cx.restore();
-  cx.fillStyle = '#111318'; cx.font = `700 ${Math.round(11 * k)}px Rubik, sans-serif`; cx.textAlign = 'center';
-  cx.fillText(p.name, 0, s / 2 - 6 * k);
-}
-
-function drawBug(s) {
-  const k = s / 56; cx.scale(k, k);
-  cx.strokeStyle = '#FF6B5B'; cx.lineWidth = 3; cx.lineCap = 'round';
-  [-8, 0, 8].forEach((yy) => { cx.beginPath(); cx.moveTo(-12, yy); cx.lineTo(-22, yy + 4); cx.moveTo(12, yy); cx.lineTo(22, yy + 4); cx.stroke(); });
-  cx.beginPath(); cx.moveTo(-5, -16); cx.lineTo(-10, -25); cx.moveTo(5, -16); cx.lineTo(10, -25); cx.stroke();
-  cx.fillStyle = '#FF6B5B'; cx.beginPath(); cx.ellipse(0, 2, 14, 17, 0, 0, 7); cx.fill();
-  cx.fillStyle = '#3A1414'; cx.beginPath(); cx.ellipse(0, -14, 9, 7, 0, 0, 7); cx.fill();
-  cx.strokeStyle = '#3A1414'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, -7); cx.lineTo(0, 18); cx.stroke();
-  cx.fillStyle = '#3A1414'; [[-6, 2], [6, 6], [-5, 11]].forEach(([a, b]) => { cx.beginPath(); cx.arc(a, b, 2.6, 0, 7); cx.fill(); });
-  cx.fillStyle = '#FFF'; [-4, 4].forEach((a) => { cx.beginPath(); cx.arc(a, -15, 2.6, 0, 7); cx.fill(); });
-  cx.fillStyle = '#111'; [-4, 4].forEach((a) => { cx.beginPath(); cx.arc(a, -14.5, 1.2, 0, 7); cx.fill(); });
-}
-
-function drawSnail(s) {
-  const k = s / 56; cx.scale(k, k);
-  cx.fillStyle = '#B7EEFF'; rr(-22, 6, 42, 9, 5); cx.fill();
-  cx.beginPath(); cx.moveTo(14, 8); cx.lineTo(20, -6); cx.lineTo(22, 8); cx.fill();
-  cx.strokeStyle = '#B7EEFF'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(19, -4); cx.lineTo(22, -14); cx.moveTo(21, -3); cx.lineTo(26, -11); cx.stroke();
-  cx.fillStyle = '#7CDBFF'; cx.beginPath(); cx.arc(-3, -2, 15, 0, 7); cx.fill();
-  cx.strokeStyle = '#0B3B4A'; cx.lineWidth = 2.4; cx.beginPath();
-  for (let a = 0; a < 12; a += 0.3) { const r = 1 + a * 1.1; cx.lineTo(-3 + Math.cos(a) * r, -2 + Math.sin(a) * r); }
-  cx.stroke();
-}
-
-function drawStar(s) {
-  const k = s / 56; cx.scale(k, k);
-  cx.fillStyle = '#FFD23F'; cx.beginPath();
-  for (let i = 0; i < 10; i++) { const r = i % 2 ? 9 : 22, a = -Math.PI / 2 + (i * Math.PI) / 5; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-  cx.closePath(); cx.fill();
-  cx.fillStyle = '#5A4300'; [-5, 5].forEach((a) => { cx.beginPath(); cx.arc(a, -2, 2, 0, 7); cx.fill(); });
-  cx.strokeStyle = '#5A4300'; cx.lineWidth = 2; cx.lineCap = 'round'; cx.beginPath(); cx.arc(0, 3, 5, 0.3, Math.PI - 0.3); cx.stroke();
-}
-
-// ---- input ----
-function aim(e) {
-  if (!player) return;
-  const r = cv.getBoundingClientRect();
-  player.tx = e.clientX - r.left;
-}
-cv.addEventListener('pointerdown', (e) => { aim(e); cv.setPointerCapture?.(e.pointerId); });
-cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) aim(e); });
-cv.addEventListener('keydown', (e) => {
-  if (!player || !running) return;
-  const step = W * 0.12;
-  if (e.key === 'ArrowLeft') { player.tx = Math.max(0, player.tx - step); e.preventDefault(); }
-  if (e.key === 'ArrowRight') { player.tx = Math.min(W, player.tx + step); e.preventDefault(); }
+  [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.12, 'triangle', 0.06), i * 110));
+  $('back').focus();
 });
-$('go').addEventListener('click', start);
-[['left', -1], ['right', 1]].forEach(([id, d]) => {
-  const b = $(id);
-  const on = (e) => { e.preventDefault(); dir = d; b.classList.add('on'); b.setPointerCapture?.(e.pointerId); };
-  const off = () => { if (dir === d) dir = 0; b.classList.remove('on'); };
-  b.addEventListener('pointerdown', on);
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((x) => b.addEventListener(x, off));
-  b.addEventListener('click', () => { if (player && running) player.tx = Math.max(0, Math.min(W, player.tx + d * W * 0.15)); });
-  b.addEventListener('contextmenu', (e) => e.preventDefault());
-});
-
-// pictures for the "how to play" list
-document.querySelectorAll('.how canvas').forEach((c) => {
-  const main = cx; cx = c.getContext('2d'); cx.scale(2, 2); cx.translate(24, 24);
-  const k = c.dataset.k;
-  if (k === 'part') drawPart(PARTS[2], 42);
-  if (k === 'star') drawStar(48);
-  if (k === 'bug') drawBug(44);
-  if (k === 'snail') { cx.translate(0, 2); drawSnail(42); }
-  if (k === 'win') {
-    cx.fillStyle = '#F5F5F0'; rr(-22, -15, 44, 30, 7); cx.fill();
-    cx.fillStyle = '#2B303B'; rr(-22, -15, 44, 9, [7, 7, 0, 0]); cx.fill();
-    cx.strokeStyle = '#C6F432'; cx.lineWidth = 2.5; rr(-22, -15, 44, 30, 7); cx.stroke();
-  }
-  cx = main;
-});
-$('again').addEventListener('click', start);
+$('back').addEventListener('click', () => { $('end').hidden = true; });
+$('again').addEventListener('click', () => { $('end').hidden = true; $('restart').click(); });
 $('share').addEventListener('click', async () => {
-  const text = `השגתי ${score} נקודות ב"בנו את האתר"! נסו לעקוף אותי: ${location.href.split('#')[0]}`;
+  const text = `בניתי אתר במשחק "בנו את האתר". נסו גם: ${location.href.split('#')[0]}`;
   try { await navigator.clipboard.writeText(text); $('copied').textContent = 'הועתק! אפשר להדביק בוואטסאפ'; }
   catch (e) { $('copied').textContent = text; }
 });
 
-resize();
+if (S.blocks.length) $('go').textContent = 'להמשיך לבנות';
+render();
 }
 </script>
 </body>
